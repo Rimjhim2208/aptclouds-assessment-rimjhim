@@ -1,0 +1,67 @@
+from resources.home_page import HomePage
+from resources.lead_page import LeadsPage
+from base_test import base_test_login
+from playwright.sync_api import Page
+from utils.logger import logger
+import random
+from faker import Faker
+import time
+import pytest
+
+@pytest.mark.smoke
+def test_lead_creation_without_any_contact(logged_in_chrome : Page):
+    logger.info("test function for lead creation with no contact created")
+
+    base_test_login(logged_in_chrome)
+    logger.info("logged-in into org successfully")  
+
+    home_page = HomePage(logged_in_chrome)
+
+    home_page.leads_tab.click()
+    logger.info("clicked on Leads tab")
+
+    leads_page = LeadsPage(logged_in_chrome)
+
+    leads_page.lead_new_button.click()
+    logger.info("Clicked on new lead button")
+
+    leads_page.salutation_droplist_button.click()
+    logger.info("clicked on salutation droplist")
+
+    leads_page.salutation_options.first.wait_for(state="visible")
+    options = leads_page.salutation_options
+    random_index = random.randrange(options.count())
+    random_option = options.nth(random_index)
+
+    print("Selected Salutation:", random_option.inner_text())
+    logger.info("printed selected salutation successfully")
+    random_option.click()
+
+    leads_page.first_name_textbox.click()
+    logger.info("click on lead's first name text box")
+
+    leads_page.first_name_textbox.fill("test")
+    logger.info("entered test in first name text box of lead")
+
+    leads_page.last_name_textbox.click()
+    logger.info("clicked on lead's last name text box")
+
+    fake = Faker()
+
+    random_last_name = fake.first_name()
+    leads_page.last_name_textbox.fill(f"{random_last_name}")
+    logger.info(f"entered {random_last_name} as last name in contact's last name text box")
+
+    leads_page.company_name_textbox.click()
+    logger.info("clicked on company name text box")
+
+    leads_page.company_name_textbox.fill("test_company")
+    logger.info("entered test_company in company name textbox")    
+
+    leads_page.lead_save_button.click()
+    logger.info("clicked on lead save button")
+    time.sleep(3)
+
+    assert leads_page.required_email_or_phone_error_text.is_visible() , "error text didn't show up"
+
+    

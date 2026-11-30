@@ -1,1 +1,25 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 
+# Salesforce
+.sf/
+
+# Environment
+.env
+
+# IDE
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Test cache
+test_results/
+
+# Session/auth files (never commit)
+cookies.json
+login.json
