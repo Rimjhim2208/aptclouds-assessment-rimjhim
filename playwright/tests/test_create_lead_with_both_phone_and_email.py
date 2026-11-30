@@ -8,8 +8,8 @@ from faker import Faker
 import pytest
 
 @pytest.mark.smoke
-def test_lead_creation_without_any_contact(logged_in_chrome : Page):
-    logger.info("test function for lead creation with no contact created")
+def test_lead_creation_with_both_phone_and_email(logged_in_chrome : Page):
+    logger.info("test function for lead creation with both phone and email")
 
     base_test_login(logged_in_chrome)
     logger.info("logged-in into org successfully")  
